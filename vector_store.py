@@ -13,6 +13,7 @@ from langchain_chroma import Chroma
 
 from config import config
 from embeddings import get_embeddings
+from hybrid_retrieval import RETRIEVAL_MODES, BM25Index, hybrid_search
 
 
 class VectorStoreManager:
@@ -28,6 +29,7 @@ class VectorStoreManager:
         os.makedirs(config.CHROMA_PERSIST_DIR, exist_ok=True)
         self._embeddings = get_embeddings()
         self._store: Optional[Chroma] = None
+        self._bm25: Optional[BM25Index] = None   # built lazily, reset on writes
         self._init_store()
 
     def _init_store(self) -> None:
@@ -67,6 +69,7 @@ class VectorStoreManager:
         ids = [doc.metadata.get("chunk_id", f"chunk_{i}") for i, doc in enumerate(documents)]
 
         self.store.add_documents(documents=documents, ids=ids)
+        self._bm25 = None
         return len(documents)
 
     def delete_paper(self, filename: str) -> int:
@@ -85,6 +88,7 @@ class VectorStoreManager:
 
         if ids_to_delete:
             collection.delete(ids=ids_to_delete)
+            self._bm25 = None
 
         return len(ids_to_delete)
 
@@ -172,6 +176,38 @@ class VectorStoreManager:
                 filter_dict = {"filename": {"$in": filenames}}
 
         return self.store.similarity_search(query, k=k, filter=filter_dict)
+
+    def bm25_index(self) -> BM25Index:
+        """Keyword index over every stored chunk (cached until the next write)."""
+        if self._bm25 is None:
+            results = self.store._collection.get(include=["documents", "metadatas"])
+            docs = [
+                Document(page_content=text or "", metadata=meta or {})
+                for text, meta in zip(results.get("documents", []), results.get("metadatas", []))
+            ]
+            self._bm25 = BM25Index(docs)
+        return self._bm25
+
+    def search(
+        self,
+        query: str,
+        k: int = config.TOP_K_RESULTS,
+        filenames: Optional[List[str]] = None,
+        mode: str = config.RETRIEVAL_MODE,
+    ) -> List[Document]:
+        """Retrieve chunks with the chosen strategy: 'dense', 'bm25' or 'hybrid'."""
+        if mode == "dense":
+            return self.similarity_search(query, k=k, filenames=filenames)
+        if mode == "bm25":
+            return self.bm25_index().search(query, k=k, filenames=filenames)
+        if mode == "hybrid":
+            candidate_k = max(k * 4, 20)
+            dense = self.similarity_search(query, k=candidate_k, filenames=filenames)
+            return hybrid_search(
+                dense, self.bm25_index(), query, k=k,
+                filenames=filenames, candidate_k=candidate_k,
+            )
+        raise ValueError(f"Unknown retrieval mode '{mode}'. Use one of {RETRIEVAL_MODES}.")
 
     def total_chunks(self) -> int:
         """Return total number of chunks stored across all papers."""

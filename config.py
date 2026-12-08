@@ -34,19 +34,25 @@ class Config:
         "gemini-2.0-flash"
     )
     
+    # 500/100 measured best in eval/results.md (vs 1000 and 1500).
     CHUNK_SIZE = int(
-        os.getenv("CHUNK_SIZE", "1000")
+        os.getenv("CHUNK_SIZE", "500")
     )
 
     CHUNK_OVERLAP = int(
-        os.getenv("CHUNK_OVERLAP", "200")
+        os.getenv("CHUNK_OVERLAP", "100")
     )
     MAX_OUTPUT_TOKENS = int(
     os.getenv("MAX_OUTPUT_TOKENS", "2048")
 )
+    # 8 x 500-char chunks keeps the LLM context close to the old 5 x 1000
+    # while raising recall (hit@5 0.84 -> hit@10 0.92 in the evaluation).
     TOP_K_RESULTS = int(
-        os.getenv("TOP_K_RESULTS", "5")
+        os.getenv("TOP_K_RESULTS", "8")
     )
+    # "dense" (embeddings), "bm25" (keywords) or "hybrid" (both, fused with RRF).
+    # See eval/results.md for the measured comparison behind the default.
+    RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "hybrid")
 
     def validate(self):
         if not self.GOOGLE_API_KEY:

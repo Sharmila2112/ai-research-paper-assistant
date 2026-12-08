@@ -1,0 +1,11 @@
+# Lightweight dependencies for the unit tests (no embedding model, no ChromaDB).
+pytest
+pymupdf
+langchain-core
+langchain-text-splitters
+python-dotenv
+streamlit
+rank-bm25
+fastapi
+httpx
+python-multipart

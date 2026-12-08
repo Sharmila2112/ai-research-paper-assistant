@@ -1,0 +1,348 @@
+[
+  {
+    "hit@1": 0.631578947368421,
+    "hit@3": 0.7631578947368421,
+    "hit@5": 0.868421052631579,
+    "hit@10": 0.8947368421052632,
+    "mrr@10": 0.7175438596491228,
+    "median_latency_ms": 53.325200045946985,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "dense",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.5263157894736842,
+    "hit@3": 0.7894736842105263,
+    "hit@5": 0.8947368421052632,
+    "hit@10": 0.8947368421052632,
+    "mrr@10": 0.6640350877192981,
+    "median_latency_ms": 0.7983499672263861,
+    "misses_at_5": [
+      "What regularization techniques are applied during training?",
+      "What is the advantage of using several attention heads instead of one?",
+      "What compute hardware was used for pre-training?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "bm25",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.7105263157894737,
+    "hit@3": 0.7631578947368421,
+    "hit@5": 0.8421052631578947,
+    "hit@10": 0.9210526315789473,
+    "mrr@10": 0.7647556390977442,
+    "median_latency_ms": 48.17549994913861,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "What overall GLUE score does the model reach?",
+      "What compute hardware was used for pre-training?",
+      "What happens to accuracy when the next sentence prediction objective is removed?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "hybrid",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.7368421052631579,
+    "hit@3": 0.8157894736842105,
+    "hit@5": 0.9210526315789473,
+    "hit@10": 0.9473684210526315,
+    "mrr@10": 0.7998538011695906,
+    "median_latency_ms": 46.363950066734105,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "dense",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.5526315789473685,
+    "hit@3": 0.8421052631578947,
+    "hit@5": 0.9473684210526315,
+    "hit@10": 0.9736842105263158,
+    "mrr@10": 0.7067982456140349,
+    "median_latency_ms": 0.8004000410437584,
+    "misses_at_5": [
+      "What is the advantage of using several attention heads instead of one?",
+      "What compute hardware was used for pre-training?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "bm25",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.7105263157894737,
+    "hit@3": 0.868421052631579,
+    "hit@5": 0.868421052631579,
+    "hit@10": 0.9736842105263158,
+    "mrr@10": 0.7864974937343356,
+    "median_latency_ms": 48.26084995875135,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What overall GLUE score does the model reach?",
+      "What compute hardware was used for pre-training?",
+      "What happens to accuracy when the next sentence prediction objective is removed?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 500,
+    "chunks": 268,
+    "mode": "hybrid",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.631578947368421,
+    "hit@3": 0.7105263157894737,
+    "hit@5": 0.8421052631578947,
+    "hit@10": 0.868421052631579,
+    "mrr@10": 0.7032894736842105,
+    "median_latency_ms": 45.00679997727275,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "What are the number of layers, hidden size and attention heads of the base model?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "dense",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.631578947368421,
+    "hit@3": 0.8157894736842105,
+    "hit@5": 0.8421052631578947,
+    "hit@10": 0.9210526315789473,
+    "mrr@10": 0.7215538847117793,
+    "median_latency_ms": 0.4741500015370548,
+    "misses_at_5": [
+      "What regularization techniques are applied during training?",
+      "Was the architecture tested on any task other than machine translation?",
+      "What is the advantage of using several attention heads instead of one?",
+      "What overall GLUE score does the model reach?",
+      "What compute hardware was used for pre-training?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "bm25",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.631578947368421,
+    "hit@3": 0.7894736842105263,
+    "hit@5": 0.8421052631578947,
+    "hit@10": 0.8947368421052632,
+    "mrr@10": 0.7282894736842106,
+    "median_latency_ms": 47.091799962799996,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "Was the architecture tested on any task other than machine translation?",
+      "What overall GLUE score does the model reach?",
+      "What compute hardware was used for pre-training?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "hybrid",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.6842105263157895,
+    "hit@3": 0.8157894736842105,
+    "hit@5": 0.868421052631579,
+    "hit@10": 0.868421052631579,
+    "mrr@10": 0.7530701754385964,
+    "median_latency_ms": 53.80890000378713,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "dense",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.6578947368421053,
+    "hit@3": 0.8157894736842105,
+    "hit@5": 0.9210526315789473,
+    "hit@10": 0.9736842105263158,
+    "mrr@10": 0.7573099415204677,
+    "median_latency_ms": 0.4567500436678529,
+    "misses_at_5": [
+      "Was the architecture tested on any task other than machine translation?",
+      "What is the advantage of using several attention heads instead of one?",
+      "What compute hardware was used for pre-training?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "bm25",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.6842105263157895,
+    "hit@3": 0.8421052631578947,
+    "hit@5": 0.9210526315789473,
+    "hit@10": 0.9736842105263158,
+    "mrr@10": 0.7858187134502924,
+    "median_latency_ms": 62.502400018274784,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "Was the architecture tested on any task other than machine translation?",
+      "What compute hardware was used for pre-training?"
+    ],
+    "chunk_size": 1000,
+    "chunks": 135,
+    "mode": "hybrid",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.5789473684210527,
+    "hit@3": 0.7368421052631579,
+    "hit@5": 0.7631578947368421,
+    "hit@10": 0.8157894736842105,
+    "mrr@10": 0.6666666666666666,
+    "median_latency_ms": 58.93895000917837,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "How does the model represent token order without recurrence or convolution?",
+      "How big was the shared source-target vocabulary for English-German?",
+      "Which text corpora were used for pre-training?",
+      "What are the number of layers, hidden size and attention heads of the base model?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "dense",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.6052631578947368,
+    "hit@3": 0.7894736842105263,
+    "hit@5": 0.8157894736842105,
+    "hit@10": 0.9210526315789473,
+    "mrr@10": 0.7101503759398495,
+    "median_latency_ms": 0.4655999946407974,
+    "misses_at_5": [
+      "What regularization techniques are applied during training?",
+      "How many attention heads does the base model use?",
+      "Was the architecture tested on any task other than machine translation?",
+      "What is the advantage of using several attention heads instead of one?",
+      "Which learning rates were tried when fine-tuning?",
+      "What compute hardware was used for pre-training?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "bm25",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.6052631578947368,
+    "hit@3": 0.7368421052631579,
+    "hit@5": 0.7894736842105263,
+    "hit@10": 0.8947368421052632,
+    "mrr@10": 0.683469089390142,
+    "median_latency_ms": 63.406750035937876,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "What is the advantage of using several attention heads instead of one?",
+      "Which text corpora were used for pre-training?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "What compute hardware was used for pre-training?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "hybrid",
+    "scope": "all"
+  },
+  {
+    "hit@1": 0.6578947368421053,
+    "hit@3": 0.7894736842105263,
+    "hit@5": 0.8157894736842105,
+    "hit@10": 0.868421052631579,
+    "mrr@10": 0.7291666666666666,
+    "median_latency_ms": 60.14884996693581,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What regularization techniques are applied during training?",
+      "How does the model represent token order without recurrence or convolution?",
+      "Which text corpora were used for pre-training?",
+      "What overall GLUE score does the model reach?",
+      "How large is the WordPiece vocabulary?",
+      "Which activation function does the model use?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "dense",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.6578947368421053,
+    "hit@3": 0.8157894736842105,
+    "hit@5": 0.8947368421052632,
+    "hit@10": 0.9473684210526315,
+    "mrr@10": 0.7526942355889724,
+    "median_latency_ms": 0.5395999178290367,
+    "misses_at_5": [
+      "How many attention heads does the base model use?",
+      "Was the architecture tested on any task other than machine translation?",
+      "What is the advantage of using several attention heads instead of one?",
+      "What compute hardware was used for pre-training?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "bm25",
+    "scope": "paper"
+  },
+  {
+    "hit@1": 0.631578947368421,
+    "hit@3": 0.7631578947368421,
+    "hit@5": 0.868421052631579,
+    "hit@10": 0.9736842105263158,
+    "mrr@10": 0.7195175438596492,
+    "median_latency_ms": 64.22504998045042,
+    "misses_at_5": [
+      "What hardware was the Transformer trained on?",
+      "What is the advantage of using several attention heads instead of one?",
+      "Which text corpora were used for pre-training?",
+      "What overall GLUE score does the model reach?",
+      "What compute hardware was used for pre-training?"
+    ],
+    "chunk_size": 1500,
+    "chunks": 95,
+    "mode": "hybrid",
+    "scope": "paper"
+  }
+]

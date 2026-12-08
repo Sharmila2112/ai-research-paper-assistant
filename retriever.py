@@ -80,8 +80,9 @@ class PaperRetriever:
     optionally scoped to specific papers.
     """
 
-    def __init__(self, k: int = config.TOP_K_RESULTS):
+    def __init__(self, k: int = config.TOP_K_RESULTS, mode: Optional[str] = None):
         self.k = k
+        self.mode = mode or config.RETRIEVAL_MODE
         self.vs = get_vector_store()
 
     def retrieve(
@@ -102,7 +103,7 @@ class PaperRetriever:
             RetrievalResult with chunks, formatted context, and citations.
         """
         top_k = k or self.k
-        docs = self.vs.similarity_search(query, k=top_k, filenames=filenames)
+        docs = self.vs.search(query, k=top_k, filenames=filenames, mode=self.mode)
 
         chunks = [_doc_to_chunk(doc) for doc in docs]
         context = _build_context(chunks)

@@ -39,8 +39,7 @@ except ValueError as e:
 # Lazy imports (avoids loading heavy models before API key is confirmed)
 # ---------------------------------------------------------------------------
 if CONFIG_OK:
-    from pdf_processor import PDFProcessor
-    from chunking import DocumentChunker
+    from ingest import index_pdf
     from vector_store import get_vector_store
     from rag_chain import get_rag_chain
     from summarizer import get_summarizer
@@ -111,8 +110,6 @@ def render_sidebar():
 
 def process_pdfs(uploaded_files):
     """Save, extract, chunk, and index uploaded PDFs."""
-    processor = PDFProcessor()
-    chunker = DocumentChunker()
     vs = get_vector_store()
 
     saved = save_uploaded_files(uploaded_files)
@@ -124,20 +121,9 @@ def process_pdfs(uploaded_files):
     for i, (original_name, temp_path) in enumerate(saved.items()):
         progress.progress((i) / len(saved), text=f"Processing: {original_name}")
         try:
-            # Extract
-            pages = processor.process_pdf(temp_path)
-            # Override filename in metadata to use original name
-            for p in pages:
-                p.metadata["filename"] = original_name
-
-            # Chunk
-            chunks = chunker.chunk_pages(pages)
-
-            # Index
-            added = vs.add_documents(chunks)
-
-            title = pages[0].metadata.get("title", original_name) if pages else original_name
-            log.append(f"✅ **{original_name}** — {len(pages)} pages, {added} chunks indexed")
+            # Extract -> chunk -> (re-)index; shared with the REST API.
+            result = index_pdf(temp_path, original_name, vs)
+            log.append(f"✅ **{original_name}** — {result.pages} pages, {result.chunks} chunks indexed")
 
         except Exception as e:
             log.append(f"❌ **{original_name}** — Error: {e}")

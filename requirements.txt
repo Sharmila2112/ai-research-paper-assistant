@@ -12,3 +12,7 @@ tiktoken
 pandas
 torch
 torchvision
+rank-bm25
+fastapi
+uvicorn
+python-multipart

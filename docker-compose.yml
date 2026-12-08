@@ -1,0 +1,28 @@
+# docker compose up --build
+#   UI  -> http://localhost:8501
+#   API -> http://localhost:8000/docs
+#
+# The UI and the API are independent entry points with their own index volume
+# (ChromaDB's embedded mode is not designed for two processes writing to one
+# directory at the same time).
+services:
+  ui:
+    build: .
+    ports: ["8501:8501"]
+    env_file:
+      - path: .env
+        required: false   # GOOGLE_API_KEY; /search works without it
+    volumes: ["ui-data:/data"]
+
+  api:
+    build: .
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false   # GOOGLE_API_KEY; /search works without it
+    volumes: ["api-data:/data"]
+
+volumes:
+  ui-data:
+  api-data:

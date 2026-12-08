@@ -41,6 +41,14 @@ class PDFProcessor:
         if meta_title and len(meta_title) > 3:
             return meta_title
 
+        # Titles are typeset in the largest font on page 1. This avoids picking
+        # up licence notices or headers that appear above the title (common in
+        # arXiv PDFs).
+        if doc.page_count > 0:
+            largest = self._largest_font_text(doc[0])
+            if largest and 10 < len(largest) < 250:
+                return largest
+
         # Fall back: grab the first substantial line from page 0
         if doc.page_count > 0:
             first_page_text = doc[0].get_text("text").strip()
@@ -52,6 +60,37 @@ class PDFProcessor:
 
         # Last resort: use filename without extension
         return Path(filename).stem.replace("_", " ").replace("-", " ").title()
+
+    @staticmethod
+    def _largest_font_text(page: "fitz.Page") -> str:
+        """Return the text set in the largest font on a page, if it stands out.
+
+        Ignores rotated text (e.g. the vertical arXiv identifier in the margin)
+        and returns "" when nothing is clearly larger than the body text.
+        """
+        spans = [
+            span
+            for block in page.get_text("dict").get("blocks", [])
+            for line in block.get("lines", [])
+            if abs(line.get("dir", (1, 0))[1]) < 1e-3          # horizontal lines only
+            for span in line.get("spans", [])
+            if len(span.get("text", "").strip()) > 1
+        ]
+        if not spans:
+            return ""
+
+        # Body font = the size that carries the most characters.
+        chars_by_size: dict = {}
+        for s in spans:
+            size = round(s["size"], 1)
+            chars_by_size[size] = chars_by_size.get(size, 0) + len(s["text"])
+        body_size = max(chars_by_size, key=chars_by_size.get)
+
+        max_size = max(s["size"] for s in spans)
+        if max_size < body_size + 1.5:
+            return ""
+        parts = [s["text"].strip() for s in spans if s["size"] >= max_size - 0.5]
+        return re.sub(r"\s+", " ", " ".join(parts)).strip()
 
     def clean_text(self, text: str) -> str:
         """Remove excessive whitespace and non-printable characters."""
